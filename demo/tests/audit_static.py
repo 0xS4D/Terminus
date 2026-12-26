@@ -30,6 +30,7 @@ def main() -> None:
         "iPhone12,8",
         "24B156",
         "iPhone19,2",
+        "iPhone19,3",
         "24A446",
         "iPhone19,4",
         "24A94425",
@@ -52,6 +53,11 @@ def main() -> None:
     ):
         assert invariant in duo
     for value in ("0xfffffe000b7c8840", "0xfffffe000b87f948"):
+        assert value in offsets
+    # iPhone19,3 / 24A446: same XNU as iPhone19,2, kernel __DATA 0x48000 lower
+    # and kernel __DATA_CONST 0x4000 lower.
+    for value in ("0xfffffe000b780840", "0xfffffe000b837948",
+                  "0xfffffe0007ee0d88"):
         assert value in offsets
 
     print("PASS")

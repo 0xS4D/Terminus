@@ -69,6 +69,10 @@ closes the sockets, and unlocks and unmaps the page.
 
 `Demo` contains a SpringBoard remote-call demonstration built on
 Terminus. It installs an animated overlay that remains active after Demo exits.
+The x1 route has also been validated on iPhone 18 Pro Max on iOS 27.0.1
+(`24A446`). It uses the existing `iPhone19,2` / `24A446` RemoteCall layout
+with three device-specific kernel globals.
+
 Reboot before retrying if `Documents/bulk_session.open` survives a run.
 
 ## KASLR slide recovery
@@ -105,6 +109,7 @@ Terminus has been tested on these device/build pairs:
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.2.1 | `24B156` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
+| iPhone 18 Pro Max (`iPhone19,3`) | 27.0.1 | `24A446` |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
 
 Bringing up a target means deriving its kernel addresses, scratch and copyout
@@ -122,6 +127,12 @@ before ANE initialization.
 The `iPhone19,2` / `24A446` profile is runtime-validated on iPhone 18 Pro. Its
 `arm64e.x1` kernel layout, H18 carrier planes, scratch window, standard kernel
 I/O proof and acknowledged bulk session were all verified on the exact build.
+
+The `iPhone19,3` / `24A446` profile is runtime-validated on iPhone 18 Pro Max
+with the same probes. Its XNU code matches `iPhone19,2` / `24A446` after
+relocation, while the ANE parser path is unchanged. The kernelcollection is
+laid out differently, so every address was re-derived from the `iPhone19,3`
+image.
 
 ## Credits
 
