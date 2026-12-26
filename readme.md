@@ -136,3 +136,7 @@ I/O proof and acknowledged bulk session were all verified on the exact build.
   by wh1te4ever.
 - [Dopamine](https://github.com/opa334/Dopamine) by opa334.
 - [libkrw](https://github.com/Siguza/libkrw) by Siguza.
+
+## License
+
+Terminus is licensed under the GNU General Public License 3.0, with exceptions to [Dopamine](https://github.com/opa334/Dopamine) and any **open-source, MIT licensed** forks derived from Dopamine.
